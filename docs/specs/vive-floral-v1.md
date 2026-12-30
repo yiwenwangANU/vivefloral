@@ -4,7 +4,7 @@ Status: draft for review
 Date: 2026-12-30
 Design: https://claude.ai/artifact/RWcoM7Mo2bKv9U9SXkXhQ3 (private to its owner)
 
-Decision references such as (Q5) point to the numbered questions in the planning interview. Anything that was not explicitly agreed is listed under [Assumptions to confirm](#assumptions-to-confirm).
+Decision references such as (Q5) point to the numbered questions in the planning interview. Gaps the interview did not cover were settled afterwards and are listed under [Confirmed assumptions](#confirmed-assumptions).
 
 ## Problem Statement
 
@@ -87,7 +87,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 32. As staff, I want an email and an admin entry for each paid order, so that none are missed.
 33. As staff, I want to see each order's items, sizes, add-ons, gift messages, date and address, so that I can prepare it.
 34. As staff, I want to mark an order out for delivery, so that the customer is told automatically.
-35. As staff, I want to mark a product, size or add-on sold out, so that customers can't order it.
+35. As staff, I want to mark a product or add-on sold out, so that customers can't order it.
 36. As the owner, I want to edit products, photos, prices and occasions, so that the shop stays current.
 37. As the owner, I want to choose and order the best sellers, so that I control what is promoted.
 38. As the owner, I want to edit the delivery fee, postcodes and cut-off, so that no developer is needed.
@@ -121,7 +121,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 - Product cards and price filters use the product's lowest price.
 - Within one filter group, any match counts. Across groups, all must match. Price allows one choice.
 - Filter and search state lives in the URL. Occasions and Plants in the nav are links to filtered views of Flowers.
-- Availability is an on/off switch per product, size and add-on. There are no stock counts. Sold-out products stay visible with the button disabled.
+- Availability is an on/off switch per product and add-on. All sizes of a product are available or sold out together. There are no stock counts. Sold-out products stay visible with the button disabled.
 - Best sellers are chosen and ordered in the admin.
 - "You may also like" shows up to four available products sharing a type or occasion.
 
@@ -141,7 +141,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 - Same-day orders close at 1pm Sydney time, including during daylight saving. Delivery runs seven days a week, up to 60 days ahead, except blocked dates.
 - There are no time slots.
 - The fee, postcodes, cut-off and blocked dates are admin settings.
-- The server rechecks every rule when payment is attempted, as a checkout page may have been open past the cut-off.
+- The server rechecks every delivery rule when payment is attempted, as a checkout page may have been open past the cut-off.
 
 ### Pricing, promo codes and tax (Q19, Q27)
 
@@ -211,14 +211,14 @@ Two test seams are proposed:
 - Wireframe-only elements: announcement bar, "How it works", Premium size, photo thumbnails and product info accordions
 - Languages other than English
 
-## Assumptions to confirm
+## Confirmed assumptions
 
-These fill small gaps that the interview did not cover.
+These fill small gaps that the interview did not cover. Confirmed on 2026-12-31.
 
-1. Refunds are owner-only, because the agreed staff role covers orders and availability but did not mention refunds.
-2. The cart is remembered on the same device and is not shared between devices.
-3. If a product is available but its Standard size is sold out, the card's button opens the product page instead of adding a different size.
-4. If a price changes or an item sells out while in a cart, the customer is told before paying.
+1. Refunds and order checks happen in the admin panel, not on the customer-facing site. Refunds are for the full amount and are owner-only.
+2. The cart is stored on the customer's device and is not shared between devices.
+3. All sizes of a product are available or sold out at the same time, so sizes have no switch of their own.
+4. The site does not handle prices changing or items selling out while in a cart. Prices are updated during maintenance, and staff call the customer if an ordered item turns out to be sold out.
 5. "Gift add-ons" in the home footer is removed, because add-ons are sold only with a product and have no page of their own.
 
 ## Further Notes
