@@ -25,10 +25,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 
 | Needed | Used for |
 | --- | --- |
-| Flat delivery fee | Checkout totals, policies |
-| List of delivery postcodes | Checkout validation, policies |
-| Shop email address | Order alerts, contact form, contact page |
-| Domain name | Public site, sending email |
+| Access to the domain's DNS settings | Public site, sending email |
 | ABN and confirmation of GST registration | Tax invoice |
 | Prices, sizes and product facts | Catalogue |
 | Add-on names, prices (soft toys, chocolates, balloons) | Product page |
@@ -36,6 +33,13 @@ The build can proceed without these, using clearly marked sample data. The shop 
 | Reviewed policy text | Policies page |
 | One-line store description | Home footer |
 | Owner-controlled Stripe, Vercel, Neon and Resend accounts | Production |
+
+### Supplied details
+
+- **Shop email:** viveflorist@gmail.com. It receives order alerts and contact form messages, and is shown on the contact page.
+- **Domain:** www.vivefloral.com.au. The address without "www" redirects to it.
+- **Sending email:** the site sends from an address on vivefloral.com.au, because Resend cannot send from a Gmail address. Replies to customer emails go to the shop email.
+- **Delivery areas and fees:** see [Delivery areas and fees](./delivery-areas.md).
 
 ## User Stories
 
@@ -66,7 +70,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 17. As a customer, I want to change quantities or remove items, so that I can correct my order.
 18. As a customer, I want to see and edit each gift message in the cart, so that I can fix mistakes before paying.
 19. As a customer, I want to check out as a guest, so that I don't need an account.
-20. As a customer, I want to be told if my postcode isn't covered, so that I don't pay for an impossible delivery.
+20. As a customer, I want to see the delivery fee for my suburb, or be told if it isn't covered, so that I don't pay for an impossible delivery.
 21. As a customer, I want to pick only dates that are really available, so that I can trust the delivery date.
 22. As a customer, I want to add delivery instructions, so that the driver knows what to do.
 23. As a customer, I want to enter a promo code and see the discount, so that I know it worked.
@@ -90,7 +94,7 @@ The build can proceed without these, using clearly marked sample data. The shop 
 35. As staff, I want to mark a product or add-on sold out, so that customers can't order it.
 36. As the owner, I want to edit products, photos, prices and occasions, so that the shop stays current.
 37. As the owner, I want to choose and order the best sellers, so that I control what is promoted.
-38. As the owner, I want to edit the delivery fee, postcodes and cut-off, so that no developer is needed.
+38. As the owner, I want to edit the delivery suburbs, their fees and the cut-off, so that no developer is needed.
 39. As the owner, I want to block delivery dates, so that I can close for holidays or stop orders when full.
 40. As the owner, I want to create simple promo codes, so that I can run offers.
 41. As the owner, I want to refund an order, so that I can resolve problems.
@@ -136,11 +140,13 @@ The build can proceed without these, using clearly marked sample data. The shop 
 ### Delivery (Q5, Q6, Q16, Q17)
 
 - Each order has one recipient, one address and one delivery date.
-- Delivery is limited to listed postcodes, with the state fixed to NSW. There is no pickup.
-- One flat fee applies to all covered postcodes. There is no free-delivery threshold.
+- Delivery is limited to listed suburbs, with the state fixed to NSW. There is no pickup.
+- Each suburb has its own fee, listed in [Delivery areas and fees](./delivery-areas.md). This replaces the flat fee agreed in the interview. There is no free-delivery threshold.
+- A postcode alone does not decide coverage or the fee, because suburbs sharing a postcode can differ. The customer enters a postcode and picks a suburb from those listed for it.
+- Suburbs without a quoted fee cannot be ordered online. The customer is told this and pointed to the contact page.
 - Same-day orders close at 1pm Sydney time, including during daylight saving. Delivery runs seven days a week, up to 60 days ahead, except blocked dates.
 - There are no time slots.
-- The fee, postcodes, cut-off and blocked dates are admin settings.
+- The suburbs and their fees, the cut-off and blocked dates are admin settings.
 - The server rechecks every delivery rule when payment is attempted, as a checkout page may have been open past the cut-off.
 
 ### Pricing, promo codes and tax (Q19, Q27)
@@ -195,14 +201,14 @@ Tests check what a customer or staff member can observe, not internal structure.
 
 Two test seams are proposed:
 
-1. **The running site, through Playwright.** This is the main seam. It covers browsing and filtering, cart changes, the purchase path using Stripe's test mode, rejected postcodes, failed payments and staff permissions, on desktop and mobile sizes.
-2. **The order rules, through Vitest.** Given a cart, settings, promo code and current time, the rules return totals or reasons for rejection. This covers cases that are slow or awkward in a browser: the 1pm boundary, daylight saving, blocked dates, the 60-day limit, add-on multiplication, promo limits and GST.
+1. **The running site, through Playwright.** This is the main seam. It covers browsing and filtering, cart changes, the purchase path using Stripe's test mode, rejected suburbs, failed payments and staff permissions, on desktop and mobile sizes.
+2. **The order rules, through Vitest.** Given a cart, settings, promo code and current time, the rules return totals or reasons for rejection. This covers cases that are slow or awkward in a browser: suburb fees, the 1pm boundary, daylight saving, blocked dates, the 60-day limit, add-on multiplication, promo limits and GST.
 
 ## Out of Scope
 
 - PayPal
 - Wine or any other alcohol
-- Pickup, time slots, and delivery outside the listed postcodes
+- Pickup, time slots, and delivery outside the listed suburbs
 - Several recipients in one order
 - Customer accounts, self-service changes and order tracking pages
 - Stock counting
